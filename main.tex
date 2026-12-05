@@ -1,0 +1,55 @@
+\documentclass{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage{hyperref}
+
+\lstset{basicstyle=\ttfamily\small, breaklines=true, columns=fullflexible}
+\lstdefinelanguage{bash}{}
+\lstdefinelanguage{json}{}
+\lstdefinelanguage{toml}{}
+\lstdefinelanguage{http}{}
+
+% Callouts and tab groups; the website renders them as boxes and tabs.
+\newenvironment{note}{\begin{quote}\textbf{Note.} }{\end{quote}}
+\newenvironment{warning}{\begin{quote}\textbf{Warning.} }{\end{quote}}
+\newenvironment{tabs}{}{}
+\newcommand{\tab}[2][]{\section{#2}}
+
+\title{Calw Documentation}
+\author{calw.dev}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\part{Getting started}
+\input{chapters/introduction}
+\input{chapters/getting-started}
+
+\part{Your account}
+\input{chapters/sign-in}
+\input{chapters/account}
+\input{chapters/sessions}
+
+\part{Working together}
+\input{chapters/teams}
+\input{chapters/projects}
+\input{chapters/cards}
+\input{chapters/overview}
+
+\part{AI and developers}
+\input{chapters/api-keys}
+\input{chapters/mcp}
+\input{chapters/mcp-clients}
+\input{chapters/mcp-tools}
+\input{chapters/rest-api}
+
+\part{Reference}
+\input{chapters/security}
+\input{chapters/faq}
+
+\end{document}

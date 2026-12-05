@@ -1,0 +1,24 @@
+\chapter{Security and data}
+
+\section{How secrets are stored}
+
+\begin{itemize}
+\item Passwords are stored only as salted PBKDF2-HMAC-SHA256 hashes with $600\,000$ iterations.
+\item Session cookies, API keys and mail links are stored only as hashes.
+\item Passkeys store a public key; the private key never leaves your device.
+\end{itemize}
+
+\section{What Calw stores about you}
+
+Your profile (display name, @username, email address, picture), your team memberships and the content you create.
+For each session: network address, approximate location and browser identification. For each API key: when and from
+which address it was last used.
+
+\section{Your checklist}
+
+\begin{itemize}
+\item Confirm your email address.
+\item Add a passkey.
+\item Review your sessions and API keys from time to time.
+\item Generate a new invite link after someone shared it too widely.
+\end{itemize}

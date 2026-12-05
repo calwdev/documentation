@@ -1,0 +1,31 @@
+\chapter{REST API}
+
+The web app talks to a JSON API under \texttt{/v1}. It is authenticated with the session cookie of the browser.
+Writing requests also need the header \texttt{X-Calw-Request: 1}. API keys work with the MCP server only.
+
+\section{Errors}
+
+Errors have a status code and a short code:
+
+\begin{lstlisting}[language=json]
+{ "error": "TEAM_NOT_FOUND" }
+\end{lstlisting}
+
+\section{Endpoints}
+
+\begin{tabular}{ll}
+\hline
+Endpoint & Purpose \\
+\hline
+\texttt{POST /v1/auth/register}, \texttt{/login}, \texttt{/logout} & Registration and sessions. \\
+\texttt{GET /v1/auth/github} & Sign in with GitHub. \\
+\texttt{GET, PATCH, DELETE /v1/me} & Your profile and account. \\
+\texttt{/v1/me/sessions}, \texttt{/passkeys}, \texttt{/api-keys} & Manage sign-ins and keys. \\
+\texttt{/v1/teams} & Teams, members, invitations and live events. \\
+\texttt{/v1/projects}, \texttt{/columns}, \texttt{/cards} & Boards, columns, items and comments. \\
+\hline
+\end{tabular}
+
+\begin{note}
+The REST API serves the web app and can change without notice.
+\end{note}

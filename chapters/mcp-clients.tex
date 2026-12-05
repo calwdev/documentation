@@ -1,0 +1,208 @@
+\chapter{Client installation}
+
+Create an \href{/account/api-keys}{API key} first and replace \texttt{YOUR\_API\_KEY} below. Where a client reads
+environment variables, put the key into \texttt{CALW\_API\_KEY}:
+
+\begin{lstlisting}[language=bash]
+export CALW_API_KEY="YOUR_API_KEY"
+\end{lstlisting}
+
+\section{Installation}
+
+\begin{tabs}
+
+\tab[claude-code]{Claude Code}
+Run in your terminal:
+\begin{lstlisting}[language=bash]
+claude mcp add --transport http calw https://api.calw.dev/mcp --header "Authorization: Bearer YOUR_API_KEY"
+\end{lstlisting}
+To share a project configuration without the key, add this to \texttt{.mcp.json}:
+\begin{lstlisting}[language=json]
+{
+  "mcpServers": {
+    "calw": {
+      "type": "http",
+      "url": "https://api.calw.dev/mcp",
+      "headers": { "Authorization": "Bearer ${CALW_API_KEY}" }
+    }
+  }
+}
+\end{lstlisting}
+
+\tab[claude-desktop]{Claude Desktop}
+The configuration file starts local servers, so the bridge \texttt{mcp-remote} (needs Node.js) connects to Calw. On
+macOS edit \texttt{\textasciitilde{}/Library/Application Support/Claude/claude\_desktop\_config.json}, on Windows
+\texttt{\%APPDATA\%\textbackslash{}Claude\textbackslash{}claude\_desktop\_config.json}:
+\begin{lstlisting}[language=json]
+{
+  "mcpServers": {
+    "calw": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://api.calw.dev/mcp", "--header", "Authorization:${AUTH_HEADER}"],
+      "env": { "AUTH_HEADER": "Bearer YOUR_API_KEY" }
+    }
+  }
+}
+\end{lstlisting}
+Restart Claude Desktop afterwards.
+
+\tab[codex]{Codex}
+Add to \texttt{\textasciitilde{}/.codex/config.toml}:
+\begin{lstlisting}[language=toml]
+[mcp_servers.calw]
+url = "https://api.calw.dev/mcp"
+bearer_token_env_var = "CALW_API_KEY"
+\end{lstlisting}
+Save the file and restart any running \texttt{codex} session.
+
+\tab[vscode]{VS Code}
+Add to \texttt{.vscode/mcp.json}, and keep the file out of version control if it contains the key:
+\begin{lstlisting}[language=json]
+{
+  "servers": {
+    "calw": {
+      "type": "http",
+      "url": "https://api.calw.dev/mcp",
+      "headers": { "Authorization": "Bearer YOUR_API_KEY" }
+    }
+  }
+}
+\end{lstlisting}
+Newer Copilot setups read the same entry under the key \texttt{mcpServers} in a \texttt{.mcp.json} file.
+
+\tab[zed]{Zed}
+Run \texttt{zed: open settings file} and add:
+\begin{lstlisting}[language=json]
+{
+  "context_servers": {
+    "calw": {
+      "url": "https://api.calw.dev/mcp",
+      "headers": { "Authorization": "Bearer YOUR_API_KEY" }
+    }
+  }
+}
+\end{lstlisting}
+
+\tab[opencode]{OpenCode}
+Add to \texttt{opencode.jsonc}:
+\begin{lstlisting}[language=json]
+{
+  "mcp": {
+    "servers": {
+      "calw": {
+        "type": "remote",
+        "url": "https://api.calw.dev/mcp",
+        "oauth": false,
+        "headers": { "Authorization": "Bearer {env:CALW_API_KEY}" }
+      }
+    }
+  }
+}
+\end{lstlisting}
+
+\tab[grok]{Grok Build}
+Run in your terminal:
+\begin{lstlisting}[language=bash]
+grok mcp add --transport http calw https://api.calw.dev/mcp --header "Authorization: Bearer ${CALW_API_KEY}"
+\end{lstlisting}
+Or add to \texttt{\textasciitilde{}/.grok/config.toml}:
+\begin{lstlisting}[language=toml]
+[mcp_servers.calw]
+url = "https://api.calw.dev/mcp"
+headers = { "Authorization" = "Bearer ${CALW_API_KEY}" }
+\end{lstlisting}
+
+\tab[antigravity]{Antigravity}
+Run in your terminal:
+\begin{lstlisting}[language=bash]
+agy mcp add --type http -H "Authorization: Bearer YOUR_API_KEY" calw https://api.calw.dev/mcp
+\end{lstlisting}
+Or add to \texttt{\textasciitilde{}/.gemini/config/mcp\_config.json}:
+\begin{lstlisting}[language=json]
+{
+  "mcpServers": {
+    "calw": {
+      "serverUrl": "https://api.calw.dev/mcp",
+      "headers": { "Authorization": "Bearer YOUR_API_KEY" }
+    }
+  }
+}
+\end{lstlisting}
+
+\tab[gemini]{Gemini CLI}
+Add to \texttt{\textasciitilde{}/.gemini/settings.json}:
+\begin{lstlisting}[language=json]
+{
+  "mcpServers": {
+    "calw": {
+      "httpUrl": "https://api.calw.dev/mcp",
+      "headers": { "Authorization": "Bearer YOUR_API_KEY" }
+    }
+  }
+}
+\end{lstlisting}
+
+\tab[warp]{Warp}
+Open \emph{Settings, Agents, MCP servers} and add a server, or edit \texttt{\textasciitilde{}/.warp/.mcp.json}:
+\begin{lstlisting}[language=json]
+{
+  "mcpServers": {
+    "calw": {
+      "url": "https://api.calw.dev/mcp",
+      "headers": { "Authorization": "Bearer YOUR_API_KEY" }
+    }
+  }
+}
+\end{lstlisting}
+
+\tab[amp]{Amp}
+Add to \texttt{\textasciitilde{}/.config/amp/settings.json}:
+\begin{lstlisting}[language=json]
+{
+  "amp.mcpServers": {
+    "calw": {
+      "url": "https://api.calw.dev/mcp",
+      "headers": { "Authorization": "Bearer ${CALW_API_KEY}" }
+    }
+  }
+}
+\end{lstlisting}
+
+\tab[fx]{fx}
+Add to \texttt{\textasciitilde{}/.fx/mcp.json} and start \texttt{fx} from a terminal that has the variable set:
+\begin{lstlisting}[language=json]
+{
+  "mcpServers": {
+    "calw": {
+      "type": "http",
+      "url": "https://api.calw.dev/mcp",
+      "bearer_token_env": "CALW_API_KEY"
+    }
+  }
+}
+\end{lstlisting}
+
+\tab[cloudcli]{CloudCLI}
+Open \emph{Settings, Configuration, MCP}, choose \emph{HTTP}, enter \texttt{https://api.calw.dev/mcp} and add the header
+\texttt{Authorization: Bearer YOUR\_API\_KEY}. A self-hosted CloudCLI shares its servers with Claude Code.
+
+\tab[other]{Other (Pi, Cursor)}
+We have not verified a configuration for Pi or Cursor against their official documentation. Clients that support remote
+Streamable HTTP servers with custom headers usually accept this form; check your client's documentation:
+\begin{lstlisting}[language=json]
+{
+  "mcpServers": {
+    "calw": {
+      "type": "http",
+      "url": "https://api.calw.dev/mcp",
+      "headers": { "Authorization": "Bearer YOUR_API_KEY" }
+    }
+  }
+}
+\end{lstlisting}
+
+\end{tabs}
+
+\section{Check the connection}
+
+Ask your assistant: \emph{``Which Calw teams am I in?''} The \href{/account/mcp}{live view} shows the tool call.

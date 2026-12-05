@@ -1,0 +1,44 @@
+\chapter{Signing in}
+
+Calw offers three ways to sign in. All three open the same account and every sign-in creates a new session.
+
+\section{Username or email and password}
+
+Enter your @username or email address and your password on \href{/login}{the sign-in page}. Passwords have between
+10 and 200 characters.
+
+To protect accounts, sign-in is limited to 10 attempts per account and 30 attempts per network address within
+10 minutes.
+
+\section{Passkeys}
+
+A passkey signs you in with your fingerprint, face, device PIN or security key. Nothing secret is sent to Calw.
+
+\begin{enumerate}
+\item Sign in and open \href{/account/security}{Account, Security}.
+\item Give the passkey a name, for example the device you are using, and choose \emph{Add passkey}.
+\item Follow the dialog of your browser.
+\item Next time choose \emph{Sign in with a passkey}. You do not need to type a username.
+\end{enumerate}
+
+\section{GitHub}
+
+\emph{Sign in with GitHub} creates a Calw account on first use and signs you into it afterwards. Calw asks GitHub
+for your public profile and your email addresses.
+
+If your GitHub email address already belongs to a Calw account, Calw does not merge the two. Sign in the way you did
+before, then connect GitHub under \href{/account/security}{Account, Security}.
+
+\section{Forgotten password}
+
+\begin{enumerate}
+\item Open \href{/auth/forgot}{Reset password} and enter your email address.
+\item Open the link in the mail within one hour and set a new password.
+\end{enumerate}
+
+Resetting the password ends all your sessions.
+
+\begin{warning}
+If the email address of the account was never confirmed, a reset also removes all passkeys, API keys and the GitHub
+connection. Confirm your address right after registering.
+\end{warning}

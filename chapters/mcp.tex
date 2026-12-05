@@ -1,0 +1,49 @@
+\chapter{AI assistants (MCP)}
+
+The \href{https://modelcontextprotocol.io}{Model Context Protocol} (MCP) connects AI assistants to tools and data.
+With the Calw MCP server you can ask any compatible assistant about your work, for example
+\emph{``Which of my items are due this week?''}
+
+\section{Connection details}
+
+\begin{tabular}{ll}
+\hline
+Setting & Value \\
+\hline
+Server address & \texttt{https://api.calw.dev/mcp} \\
+Transport & Streamable HTTP \\
+Authentication & Header \texttt{Authorization: Bearer calw\_...} \\
+\hline
+\end{tabular}
+
+\section{Guided setup with live view}
+
+Open \href{/account/mcp}{Account, Connect AI}.
+
+\begin{enumerate}
+\item Pick your client.
+\item Create an API key right there.
+\item Copy the configuration into your client and restart it.
+\item Watch the live view: it shows when the first request arrives, which client and version completed the handshake,
+      and every tool the model calls.
+\end{enumerate}
+
+\section{Stay in control}
+
+Your assistant sends the data it reads to the provider of the AI model you use. Item titles, descriptions and comments
+are written by people in your team and can contain instructions aimed at a model. Give a key only the permissions the
+task needs, and check what your assistant is about to change.
+
+\section{Troubleshooting}
+
+\begin{tabular}{ll}
+\hline
+Symptom & Cause and fix \\
+\hline
+HTTP 401 & The key is missing, mistyped, expired or revoked. Create a new one. \\
+\emph{lacks the scope} & The key has not got that permission. Create a key that has it. \\
+\texttt{TEAM\_NOT\_FOUND} & You are not a member of that team. \\
+\texttt{PROJECT\_ARCHIVED} & Archived projects are read-only. \\
+Nothing in the live view & The client has not reloaded its configuration, or uses another address. \\
+\hline
+\end{tabular}

@@ -1,0 +1,36 @@
+\chapter{API keys}
+
+API keys let AI clients use the Calw MCP server in your name.
+
+\section{Create a key}
+
+\begin{enumerate}
+\item Open \href{/account/api-keys}{Account, API keys} and choose \emph{New key}.
+\item Name the key after the client or machine that will use it.
+\item Choose the permissions and an expiry.
+\item Copy the key. It starts with \texttt{calw\_} and is shown only once.
+\end{enumerate}
+
+\section{Permissions}
+
+\begin{tabular}{ll}
+\hline
+Permission & Allows \\
+\hline
+\texttt{teams:read} & Read your teams, their members and projects. \\
+\texttt{cards:read} & Read boards, items and comments. \\
+\texttt{cards:write} & Create, change and move items. \\
+\texttt{comments:write} & Write comments as you. \\
+\hline
+\end{tabular}
+
+A key can never do more than you can. When you leave a team, your keys lose access to it as well.
+
+\section{Expiry and revocation}
+
+Choose 7, 30, 90 or 365 days, your own date up to two years ahead, or no expiry. The list shows when and from which
+address each key was last used. A revoked or expired key stops working immediately. You can have up to 25 keys.
+
+\begin{warning}
+Treat a key like a password. Do not commit configuration files that contain it, and revoke it if it leaks.
+\end{warning}
