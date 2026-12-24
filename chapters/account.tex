@@ -26,13 +26,54 @@ Set or change your password under \href{/account/security}{Security}. Changing i
 You always keep at least one way into your account: the last passkey and the GitHub connection can only be removed
 while another sign-in method exists.
 
-\section{Language and appearance}
+\section{Appearance, display and language}
 
-Under \href{/account/preferences}{Preferences} you choose the language (English or German) and the theme (light,
-dark or following your system). Both are remembered in your browser.
+\begin{itemize}
+\item \href{/account/appearance}{Appearance}: the theme (light, dark or following your system), the board density
+      (comfortable or compact) and \emph{Reduce motion}, which turns off transitions and animations.
+\item \href{/account/display}{Display}: time zone, date format and first day of the week.
+\item \href{/account/language}{Language}: English or German.
+\end{itemize}
+
+Theme and language are remembered in your browser. The other settings are saved in your account.
+
+\section{Notifications}
+
+Under \href{/account/notifications}{Notifications} you choose for each event whether Calw tells you by email, in the
+app (the bell) or as a browser notification.
+
+\begin{tabular}{ll}
+\hline
+Event & When \\
+\hline
+Assigned to you & Someone assigns an item to you. \\
+Comments & A new comment on an item you created or are assigned to. \\
+Completed & An item you created or are assigned to moves to the done column. \\
+Due soon & Your open items are due today or tomorrow. The mail is one digest per day at 07:00 UTC. \\
+New team members & Someone joins a team you own. \\
+\hline
+\end{tabular}
+
+Mails are only sent to a confirmed email address. Browser notifications have to be allowed on each device and work
+while Calw is open in a browser tab. In-app notifications are deleted after 30 days.
+
+\section{Activity}
+
+\href{/account/activity}{Activity} lists sign-ins and changes to your account security, with device, location and
+network address. Entries are deleted after 90 days.
+
+\section{Export your data}
+
+Under \href{/account}{Profile}, choose \emph{Download export} to get a JSON file with your profile, sign-in methods,
+API keys, sessions, activity, teams, items and comments. It contains the whole boards of teams you own; for other
+teams it contains the items you created, changed or are assigned to, and your comments. You can export up to three
+times per hour.
 
 \section{Delete your account}
 
-Under \href{/account}{Profile}, choose \emph{Delete account} in the danger zone. If you own teams, transfer or delete
-them first. Deleting removes your profile, picture, sessions, passkeys and API keys. Items and comments you wrote stay
-on their boards without your name.
+Under \href{/account}{Profile}, choose \emph{Schedule deletion} in the danger zone. If you own teams, transfer or
+delete them first. The account is deleted after 7 days. Until then it works as usual and you can choose
+\emph{Cancel deletion}.
+
+Deleting removes your profile, picture, sessions, passkeys, API keys, activity and notifications. Items and comments
+you wrote stay on their boards without your name.
